@@ -1,0 +1,17 @@
+[
+  {
+    "role": "user",
+    "content": "hi whats up",
+    "timestamp": "2025-07-09T10:57:57.896709"
+  },
+  {
+    "role": "user",
+    "content": "yo",
+    "timestamp": "2025-07-09T11:11:07.033828"
+  },
+  {
+    "role": "assistant",
+    "content": "Hello again! How are you doing today?",
+    "timestamp": "2025-07-09T11:11:08.360180"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "role": "user",
+    "content": "i am sad",
+    "timestamp": "2025-08-07T01:18:00.510750"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sorry to hear that you're feeling this way. Do you want to talk about what's been going on, or what might be contributing to your sadness? Sometimes sharing can help shed light on things and make them a little easier to manage. What\u2019s on your mind?",
+    "timestamp": "2025-08-07T01:18:02.614356",
+    "agent": "marcus",
+    "agent_name": "Marcus (The Guide)"
+  }
+]

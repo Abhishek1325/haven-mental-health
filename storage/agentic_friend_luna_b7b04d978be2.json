@@ -1,0 +1,26 @@
+[
+  {
+    "role": "user",
+    "content": "hiee",
+    "timestamp": "2025-08-07T01:17:50.711212"
+  },
+  {
+    "role": "assistant",
+    "content": "Hey there! How's it going? \ud83d\ude0a",
+    "timestamp": "2025-08-07T01:17:53.257263",
+    "agent": "luna",
+    "agent_name": "Luna (The Cheerleader)"
+  },
+  {
+    "role": "user",
+    "content": "i am sad",
+    "timestamp": "2025-08-07T01:18:29.386083"
+  },
+  {
+    "role": "assistant",
+    "content": "Oh no, I'm sorry to hear that. Do you want to talk about what's on your mind? I'm here for you. \ud83d\udc9b",
+    "timestamp": "2025-08-07T01:18:31.154407",
+    "agent": "luna",
+    "agent_name": "Luna (The Cheerleader)"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "role": "user",
+    "content": "yooo",
+    "timestamp": "2026-03-08T17:02:07.553593",
+    "agent": "mrsharma"
+  },
+  {
+    "role": "assistant",
+    "content": "Arey wah beta, full josh mein ho lagta hai \ud83d\ude04 Bas dhyaan rahe, energy thodi rest aur paani ke saath balance kar lena, theek hai?",
+    "timestamp": "2026-03-08T17:02:10.496047",
+    "agent": "mrsharma"
+  },
+  {
+    "role": "system",
+    "content": "chat_reset",
+    "timestamp": "2026-03-08T17:19:37.627772",
+    "agent": "mrsharma"
+  },
+  {
+    "role": "user",
+    "content": "aap bhi bolo",
+    "timestamp": "2026-03-09T10:38:26.393595",
+    "agent": "mrsharma"
+  },
+  {
+    "role": "assistant",
+    "content": "Beta, Papa kehta hai \u2014 sabne apni jagah sahi baat kahi\u202fhai, par main Vikram\u202fwala point pakadta hoon\u202f\u2014\u202fpehle apne routine aur focus ko sambhal, fir calmly baat kar lena. Dil ke mamle sambhalne hain, par apni stability sabse pehle.",
+    "timestamp": "2026-03-09T10:38:30.264285",
+    "agent": "mrsharma"
+  }
+]

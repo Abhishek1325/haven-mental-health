@@ -1,0 +1,56 @@
+f:\multi-agent-framework-main\chat_app.py
+  f:\multi-agent-framework-main\chat_app.py:172:22 - error: Argument of type "list[dict[str, str]]" cannot be assigned to parameter "messages" of type "Iterable[ChatCompletionMessageParam]" in function "create"
+    "list[dict[str, str]]" is not assignable to "Iterable[ChatCompletionMessageParam]"
+      Type parameter "_T_co@Iterable" is covariant, but "dict[str, str]" is not a subtype of "ChatCompletionMessageParam"
+        Type "dict[str, str]" is not assignable to type "ChatCompletionMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionDeveloperMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionSystemMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionUserMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionAssistantMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionToolMessageParam"
+    ... (reportArgumentType)
+  f:\multi-agent-framework-main\chat_app.py:177:66 - error: "strip" is not a known attribute of "None" (reportOptionalMemberAccess)
+  f:\multi-agent-framework-main\chat_app.py:209:25 - error: "get" is not a known attribute of "None" (reportOptionalMemberAccess)
+  f:\multi-agent-framework-main\chat_app.py:210:27 - error: "get" is not a known attribute of "None" (reportOptionalMemberAccess)
+  f:\multi-agent-framework-main\chat_app.py:268:25 - error: "get" is not a known attribute of "None" (reportOptionalMemberAccess)
+  f:\multi-agent-framework-main\chat_app.py:313:26 - error: Argument of type "list[dict[str, str]]" cannot be assigned to parameter "messages" of type "Iterable[ChatCompletionMessageParam]" in function "create"
+    "list[dict[str, str]]" is not assignable to "Iterable[ChatCompletionMessageParam]"
+      Type parameter "_T_co@Iterable" is covariant, but "dict[str, str]" is not a subtype of "ChatCompletionMessageParam"
+        Type "dict[str, str]" is not assignable to type "ChatCompletionMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionDeveloperMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionSystemMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionUserMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionAssistantMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionToolMessageParam"
+    ... (reportArgumentType)
+  f:\multi-agent-framework-main\chat_app.py:318:73 - error: "strip" is not a known attribute of "None" (reportOptionalMemberAccess)
+  f:\multi-agent-framework-main\chat_app.py:362:25 - error: "get" is not a known attribute of "None" (reportOptionalMemberAccess)
+  f:\multi-agent-framework-main\chat_app.py:363:27 - error: "get" is not a known attribute of "None" (reportOptionalMemberAccess)
+  f:\multi-agent-framework-main\chat_app.py:364:33 - error: "get" is not a known attribute of "None" (reportOptionalMemberAccess)
+  f:\multi-agent-framework-main\chat_app.py:389:25 - error: "get" is not a known attribute of "None" (reportOptionalMemberAccess)
+  f:\multi-agent-framework-main\chat_app.py:390:33 - error: "get" is not a known attribute of "None" (reportOptionalMemberAccess)
+  f:\multi-agent-framework-main\chat_app.py:435:26 - error: Argument of type "list[dict[str, str]]" cannot be assigned to parameter "messages" of type "Iterable[ChatCompletionMessageParam]" in function "create"
+    "list[dict[str, str]]" is not assignable to "Iterable[ChatCompletionMessageParam]"
+      Type parameter "_T_co@Iterable" is covariant, but "dict[str, str]" is not a subtype of "ChatCompletionMessageParam"
+        Type "dict[str, str]" is not assignable to type "ChatCompletionMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionDeveloperMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionSystemMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionUserMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionAssistantMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionToolMessageParam"
+    ... (reportArgumentType)
+  f:\multi-agent-framework-main\chat_app.py:440:73 - error: "strip" is not a known attribute of "None" (reportOptionalMemberAccess)
+  f:\multi-agent-framework-main\chat_app.py:606:20 - error: "get" is not a known attribute of "None" (reportOptionalMemberAccess)
+  f:\multi-agent-framework-main\chat_app.py:607:21 - error: "get" is not a known attribute of "None" (reportOptionalMemberAccess)
+  f:\multi-agent-framework-main\chat_app.py:657:22 - error: Argument of type "list[dict[str, str]]" cannot be assigned to parameter "messages" of type "Iterable[ChatCompletionMessageParam]" in function "create"
+    "list[dict[str, str]]" is not assignable to "Iterable[ChatCompletionMessageParam]"
+      Type parameter "_T_co@Iterable" is covariant, but "dict[str, str]" is not a subtype of "ChatCompletionMessageParam"
+        Type "dict[str, str]" is not assignable to type "ChatCompletionMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionDeveloperMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionSystemMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionUserMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionAssistantMessageParam"
+          "dict[str, str]" is not assignable to "ChatCompletionToolMessageParam"
+    ... (reportArgumentType)
+  f:\multi-agent-framework-main\chat_app.py:729:25 - error: "get" is not a known attribute of "None" (reportOptionalMemberAccess)
+18 errors, 0 warnings, 0 informations

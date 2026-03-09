@@ -1,0 +1,26 @@
+[
+  {
+    "role": "user",
+    "content": "i am sad cheer me as i had a bad day because i failed my test",
+    "timestamp": "2025-07-09T12:17:50.096521"
+  },
+  {
+    "role": "assistant",
+    "content": "Oh no, I'm really sorry to hear that you had such a rough day. It's totally okay to feel down about it \u2013 tests can be really tough, and it's super frustrating when they don't go the way we hoped. But remember, one test isn't a reflection of your entire ability or your worth. You've got so many strengths, and this is just a single moment. It's okay to take some time to be upset, but when you're ready, we can figure out a plan together to tackle the next one. You're capable of amazing things, and I'm here for you! What do you think went wrong this time? Maybe we can work through it together.",
+    "timestamp": "2025-07-09T12:17:54.653757",
+    "agent": "luna",
+    "agent_name": "Luna (The Cheerleader)"
+  },
+  {
+    "role": "user",
+    "content": "mai udaas hu",
+    "timestamp": "2025-07-09T12:18:01.238493"
+  },
+  {
+    "role": "assistant",
+    "content": "Oh, mujhe sunke bura laga ki aap udaas hain. Kabhi kabhi, cheezein jaisi hum chaahtey hain waisi nahi hoti, aur woh kaafi nirasha janak ho sakti hai. Lekin yaad rakhna, yeh sirf ek pal hai, iska matlab yeh nahi ki aapki sabhi mehnat bekaar hai ya aap mein koi kami hai. Aapki feelings bilkul valid hain, aur main yahaan hoon aapke saath. Aap jo bhi feel kar rahe hain, uske baare mein baat karna chahte hain? Ho sakta hai ki isse aapko thoda behtar mehsoos ho.",
+    "timestamp": "2025-07-09T12:18:05.364901",
+    "agent": "luna",
+    "agent_name": "Luna (The Cheerleader)"
+  }
+]

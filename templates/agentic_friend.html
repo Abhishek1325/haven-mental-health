@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kindred | Haven Sanctuary</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='premium-theme.css') }}" rel="stylesheet">
+    <style>
+        body {
+            background-color: var(--bg-deep-forest);
+            overflow-x: hidden;
+        }
+        
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 1rem 0;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted-cream);
+        }
+        
+        .back-button {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            color: var(--accent-gold);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            border: 1px solid var(--accent-gold);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .back-button:hover {
+            background: var(--accent-gold-dim);
+            color: var(--accent-gold-hover);
+        }
+        
+        .chat-container {
+            display: flex;
+            flex: 1;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            height: 75vh;
+        }
+        
+        .agents-sidebar {
+            width: 350px;
+            background: var(--bg-forest-light);
+            border-radius: 20px;
+            border: 1px solid var(--border-soft);
+            padding: 1.5rem;
+            overflow-y: auto;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .sidebar-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-cream);
+            text-align: center;
+        }
+        
+        .agent-card {
+            background: var(--bg-forest-lighter);
+            border-radius: 16px;
+            border: 1px solid transparent;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .agent-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-soft);
+            background: var(--bg-forest-light);
+        }
+        
+        .agent-card.active {
+            border-color: var(--accent-gold-dim);
+            background: var(--bg-forest-light);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .agent-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .agent-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(253, 251, 247, 0.05); /* Slight bright background to contrast the avatar */
+            border: 2px solid var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            object-fit: cover;
+            overflow: hidden;
+        }
+        
+        .agent-name {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: var(--text-cream);
+        }
+        
+        .agent-description {
+            font-size: 0.9rem;
+            color: var(--text-muted-cream);
+            line-height: 1.5;
+        }
+        
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-forest-light);
+            border-radius: 20px;
+            border: 1px solid var(--border-soft);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .chat-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-forest-light);
+        }
+        
+        .current-agent-name {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.25rem;
+        }
+        
+        .current-agent-desc {
+            color: var(--text-muted-cream);
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            background: var(--bg-deep-forest);
+        }
+        
+        .message {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-end;
+            gap: 1rem;
+        }
+        
+        .message.user {
+            flex-direction: row-reverse;
+        }
+        
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: rgba(253, 251, 247, 0.05);
+            border: 1px solid var(--accent-gold);
+            object-fit: cover;
+            overflow: hidden;
+        }
+        
+        .message-content {
+            background: var(--bg-forest-light);
+            padding: 1rem 1.25rem;
+            border-radius: 18px;
+            border: 1px solid var(--accent-gold-dim);
+            max-width: 75%;
+            line-height: 1.5;
+            color: var(--text-cream);
+            font-size: 1.05rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .message.user .message-content {
+            background: var(--bg-forest-lighter);
+            border-color: var(--border-soft);
+            border-radius: 18px 18px 4px 18px;
+        }
+        
+        .message.assistant .message-content {
+            border-radius: 18px 18px 18px 4px;
+        }
+        
+        .chat-input-area {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-soft);
+            background: var(--bg-forest-light);
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-end;
+        }
+        
+        .message-input {
+            flex: 1;
+            background: var(--bg-deep-forest);
+            border: 1px solid var(--border-soft);
+            border-radius: 20px;
+            padding: 1rem 1.25rem;
+            color: var(--text-cream);
+            font-size: 1.05rem;
+            resize: none;
+            min-height: 55px;
+            max-height: 150px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .message-input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 2px var(--accent-gold-dim);
+        }
+        
+        .message-input::placeholder {
+            color: var(--text-muted-cream);
+        }
+        
+        .send-button, .voice-btn {
+            background: var(--accent-gold);
+            border: none;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            color: var(--bg-deep-forest);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+        }
+        
+        .send-button:hover:not(:disabled), .voice-btn:hover {
+            transform: scale(1.05);
+            background: var(--accent-gold-hover);
+            box-shadow: 0 6px 16px rgba(212, 175, 55, 0.3);
+        }
+        
+        .send-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: var(--border-soft);
+            color: var(--text-muted-cream);
+            box-shadow: none;
+        }
+        
+        .clear-button {
+            background: transparent;
+            border: 1px solid var(--text-muted-cream);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            color: var(--text-cream);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.5rem;
+        }
+        
+        .clear-button:hover:not(:disabled) {
+            border-color: #ef4444;
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+        
+        .clear-button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .welcome-message {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted-cream);
+        }
+        
+        .welcome-title {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+        
+        .typing-indicator {
+            display: none;
+            padding: 1.25rem;
+            background: var(--bg-forest-light);
+            border: 1px solid var(--accent-gold-dim);
+            border-radius: 18px 18px 18px 4px;
+            margin-bottom: 1.5rem;
+            max-width: 70%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .typing-dots {
+            display: flex;
+            gap: 0.35rem;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Mood Overlay */
+        .mood-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(18, 38, 30, 0.95);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            backdrop-filter: blur(8px);
+        }
+        .mood-overlay.active {
+            opacity: 1; pointer-events: all;
+        }
+        .mood-card {
+            background: var(--bg-forest-light);
+            border: 1px solid var(--accent-gold-dim);
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        @media (max-width: 768px) {
+            .chat-container {
+                flex-direction: column;
+                height: auto;
+            }
+            
+            .agents-sidebar {
+                width: 100%;
+                max-height: 300px;
+                order: 2;
+            }
+            
+            .chat-area {
+                order: 1;
+                min-height: 60vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <button onclick="showExitMood()" class="back-button" style="background: transparent;">
+            <i class="fas fa-arrow-left me-2"></i>Return to Sanctuary
+        </button>
+        
+        <div class="header">
+            <h1><i class="fas fa-leaf me-3" style="color: var(--accent-gold);"></i>Kindred</h1>
+            <p class="subtitle">Your sanctuary for authentic, joy-bringing AI companions</p>
+        </div>
+        
+        <div class="chat-container">
+            <div class="agents-sidebar">
+                <h3 class="sidebar-title">Choose Your Friend</h3>
+                
+                {% for agent_id, agent in agents.items() %}
+                <div class="agent-card" data-agent="{{ agent_id }}" onclick="selectAgent('{{ agent_id }}')">
+                    <div class="agent-header">
+                        <img class="agent-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed={% if agent_id == 'luna' %}Eliana{% elif agent_id == 'marcus' %}Brian{% elif agent_id == 'sophie' %}Aria{% elif agent_id == 'riley' %}Leo{% elif agent_id == 'jamie' %}Lily{% elif agent_id == 'alex' %}Jasper{% endif %}&backgroundColor=transparent" alt="{{ agent.name }}" />
+                        <div class="agent-name">{{ agent.name }}</div>
+                    </div>
+                    <div class="agent-description">
+                        {% if agent_id == 'luna' %}
+                        Sweet and highly attentive girlfriend who creates a deeply safe space
+                        {% elif agent_id == 'marcus' %}
+                        Your absolute closest bro. Loyal, straightforward, and deeply caring
+                        {% elif agent_id == 'sophie' %}
+                        Partner-in-crime for surviving the corporate grind or college exams
+                        {% elif agent_id == 'riley' %}
+                        Laid-back roommate. Zero judgment, always awake at 2 AM for deep chats
+                        {% elif agent_id == 'jamie' %}
+                        Wise, protective elder sister who gives the best life advice
+                        {% elif agent_id == 'alex' %}
+                        Energetic hustle/gym bro who pushes you to be your best self
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <div class="chat-area">
+                <div class="chat-header">
+                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                        <div>
+                            <div class="current-agent-name" id="currentAgentName">Select a friend</div>
+                            <div class="current-agent-desc" id="currentAgentDesc">Discover your connections</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="welcome-message">
+                        <div class="welcome-title">We're glad you're here!</div>
+                        <p>Pick a friend from the sidebar to chat with. Each of us has a different way of showing we care, but we're all here to listen and support you.</p>
+                    </div>
+                </div>
+                
+                <div class="chat-input-area">
+                    <div class="input-group">
+                        <button class="voice-btn" id="voiceButton" onclick="toggleVoiceInput()" disabled title="Speak your mind">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <textarea 
+                            class="message-input" 
+                            id="messageInput" 
+                            placeholder="Share what's on your mind..."
+                            rows="1"
+                            disabled
+                        ></textarea>
+                        <button class="clear-button" id="clearButton" onclick="clearChat()" disabled title="Clear conversation">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                        <button class="send-button" id="sendButton" onclick="sendMessage()" disabled>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mood Tracker Overlay -->
+    <div id="moodOverlay" class="mood-overlay">
+        <div class="mood-card">
+            <h3 style="font-family: var(--font-heading); color: var(--text-cream); margin-bottom: 2rem;">How is your mood after the chat?</h3>
+            <input type="range" class="form-range" id="moodSlider" min="1" max="10" step="1" value="5" style="margin-bottom: 2rem;">
+            <div class="d-flex justify-content-between mb-4" style="color: var(--text-muted-cream); font-size: 0.9rem;">
+                <span>Low Energy</span>
+                <span>Neutral</span>
+                <span>Joyful</span>
+            </div>
+            <button class="btn-premium w-100" onclick="submitMood()">Finish & Return Home</button>
+        </div>
+    </div>
+    
+    <script>
+        let currentAgent = null;
+        let isLoading = false;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const agentParam = urlParams.get('agent');
+            if (agentParam) {
+                // Slightly defer to ensure DOM is ready
+                setTimeout(() => selectAgent(agentParam), 100);
+            }
+        });
+        
+        function selectAgent(agentId) {
+            currentAgent = agentId;
+            
+            // Update active agent card
+            document.querySelectorAll('.agent-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            const activeCard = document.querySelector(`[data-agent="${agentId}"]`);
+            if (activeCard) activeCard.classList.add('active');
+            
+            // Update chat header
+            const agentsData = {{ agents|tojson }};
+            const selectedAgent = agentsData[agentId];
+            document.getElementById('currentAgentName').textContent = selectedAgent.name;
+            
+            const avatarSeeds = {
+                'luna': 'Eliana',
+                'marcus': 'Brian',
+                'sophie': 'Aria',
+                'riley': 'Leo',
+                'jamie': 'Lily',
+                'alex': 'Jasper'
+            };
+            window.currentAgentSeed = avatarSeeds[agentId] || 'Felix';
+            
+            const descriptions = {
+                'luna': 'Sweet and highly attentive girlfriend who creates a deeply safe space',
+                'marcus': 'Your absolute closest bro. Loyal, straightforward, and deeply caring',
+                'sophie': 'Partner-in-crime for surviving the corporate grind or college exams',
+                'riley': 'Laid-back roommate. Zero judgment, always awake at 2 AM for deep chats',
+                'jamie': 'Wise, protective elder sister who gives the best life advice',
+                'alex': 'Energetic hustle/gym bro who pushes you to be your best self'
+            };
+            
+            document.getElementById('currentAgentDesc').textContent = descriptions[agentId];
+            
+            // Enable input
+            const messageInput = document.getElementById('messageInput');
+            const sendButton = document.getElementById('sendButton');
+            const clearButton = document.getElementById('clearButton');
+            const voiceButton = document.getElementById('voiceButton');
+            messageInput.disabled = false;
+            sendButton.disabled = false;
+            clearButton.disabled = false;
+            voiceButton.disabled = false;
+            messageInput.placeholder = `Talk to ${selectedAgent.name}...`;
+            
+            // Load chat history for this agent
+            loadChatHistory(agentId, selectedAgent);
+            
+            messageInput.focus();
+        }
+        
+        function loadChatHistory(agentId, selectedAgent) {
+            const chatMessages = document.getElementById('chatMessages');
+            
+            // Show loading
+            chatMessages.innerHTML = `
+                <div class="message-wrapper assistant">
+                    <img class="message-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=${window.currentAgentSeed}&backgroundColor=transparent" alt="${selectedAgent.name.split(' ')[0]}">
+                    <div class="message-content">
+                        <div class="typing-indicator" style="display: block; box-shadow: none; border: none; padding: 0;">
+                            <div class="typing-dots">
+                                <div class="typing-dot"></div>
+                                <div class="typing-dot"></div>
+                                <div class="typing-dot"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Fetch chat history
+            fetch(`/api/agentic-friend/history?agent=${agentId}`)
+                .then(response => response.json())
+                .then(data => {
+                    chatMessages.innerHTML = '';
+                    
+                    if (data.history && data.history.length > 0) {
+                        // Display existing chat history
+                        data.history.forEach(msg => {
+                            if (msg.role === 'user') {
+                                addMessage('user', msg.content);
+                            } else if (msg.role === 'assistant') {
+                                addMessage('assistant', msg.content, selectedAgent.color);
+                            }
+                        });
+                    } else {
+                        // Show welcome message for new conversation
+                        addMessage('assistant', `Hey! I'm ${selectedAgent.name.split(' ')[0]}. It's so good to see you! How's your day going? `, selectedAgent.color);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading chat history:', error);
+                    // Fallback to welcome message
+                    chatMessages.innerHTML = '';
+                    addMessage('assistant', `Hey! I'm ${selectedAgent.name.split(' ')[0]}. It's so good to see you! How's your day going? `, selectedAgent.color);
+                });
+        }
+        
+        function sendMessage() {
+            if (!currentAgent || isLoading) return;
+            
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+            
+            if (!message) return;
+            
+            isLoading = true;
+            const sendButton = document.getElementById('sendButton');
+            sendButton.disabled = true;
+            
+            // Add user message to chat
+            addMessage('user', message);
+            messageInput.value = '';
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            // Send to API
+            fetch('/api/agentic-friend/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    message: message,
+                    agent: currentAgent,
+                    mood: window.currentMood || null
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                hideTypingIndicator();
+                
+                if (data.error) {
+                    addMessage('assistant', 'Sorry, I\'m having trouble responding right now. Please try again!');
+                } else {
+                    addMessage('assistant', data.response, data.agent_color);
+                }
+            })
+            .catch(error => {
+                hideTypingIndicator();
+                console.error('Error:', error);
+                addMessage('assistant', 'Sorry, I\'m having trouble connecting right now. Please try again!');
+            })
+            .finally(() => {
+                isLoading = false;
+                sendButton.disabled = false;
+                messageInput.focus();
+            });
+        }
+        
+        function addMessage(role, content, agentColor = null) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${role}`;
+            
+            if (role === 'user') {
+                messageDiv.innerHTML = `
+                    <div class="message-content">${content}</div>
+                    <img class="message-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix&backgroundColor=transparent" alt="User" style="margin-left: 10px;">
+                `;
+            } else {
+                const agentsData = {{ agents|tojson }};
+                const selectedAgent = agentsData[currentAgent];
+                messageDiv.innerHTML = `
+                    <img class="message-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=${window.currentAgentSeed}&backgroundColor=transparent" alt="${selectedAgent.name}" style="margin-right: 10px;">
+                    <div class="message-content">${content}</div>
+                `;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function showTypingIndicator() {
+            const chatMessages = document.getElementById('chatMessages');
+            const agentsData = {{ agents|tojson }};
+            const selectedAgent = agentsData[currentAgent];
+            
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message assistant';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <img class="message-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=${window.currentAgentSeed}&backgroundColor=transparent" alt="${selectedAgent.name}" style="margin-right: 10px;">
+                <div class="typing-indicator" style="display: block;">
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            `;
+            
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+        
+        // Handle Enter key in textarea
+        document.getElementById('messageInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+        
+        // Auto-resize textarea
+        document.getElementById('messageInput').addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+        
+        function clearChat() {
+            if (!currentAgent) return;
+            
+            if (confirm('Are you sure you want to clear your conversation with this friend? This cannot be undone.')) {
+                // Call API to clear chat history
+                fetch('/api/agentic-friend/clear', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        agent: currentAgent
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'cleared') {
+                        // Clear chat messages and show welcome message
+                        const agentsData = {{ agents|tojson }};
+                        const selectedAgent = agentsData[currentAgent];
+                        const chatMessages = document.getElementById('chatMessages');
+                        chatMessages.innerHTML = '';
+                        addMessage('assistant', `Hey! I'm ${selectedAgent.name.split(' ')[0]}. It's so good to see you! We've got a fresh slate—how's your day going?`, selectedAgent.color);
+                    } else {
+                        alert('Failed to clear chat. Please try again.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error clearing chat:', error);
+                    alert('Failed to clear chat. Please try again.');
+                });
+            }
+        }
+        
+        function showExitMood() {
+            document.getElementById('moodOverlay').classList.add('active');
+        }
+
+        function submitMood() {
+            const slider = document.getElementById('moodSlider');
+            if (slider) {
+                // You might want to save this to localStorage, or send a fetch to a mood analytics endpoint here.
+                console.log("Exit mood:", slider.value);
+            }
+            document.getElementById('moodOverlay').classList.remove('active');
+            window.location.href = '/';
+        }
+
+        let recognition = null;
+        if ('webkitSpeechRecognition' in window) {
+            recognition = new webkitSpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-IN';
+            
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                const inputField = document.getElementById('messageInput');
+                if (inputField) {
+                    inputField.value += (inputField.value ? ' ' : '') + transcript;
+                }
+                toggleVoiceInput(true);
+            };
+            
+            recognition.onerror = function(event) {
+                console.error('Speech recognition error', event.error);
+                toggleVoiceInput(true);
+            };
+            
+            recognition.onend = function() {
+                toggleVoiceInput(true);
+            };
+        }
+
+        function toggleVoiceInput(forceStop = false) {
+            const btn = document.getElementById('voiceButton');
+            if (!btn) return;
+            
+            if (btn.classList.contains('recording') || forceStop === true) {
+                btn.classList.remove('recording');
+                btn.innerHTML = '<i class="fas fa-microphone"></i>';
+                btn.style.background = 'var(--accent-gold)';
+                if (recognition) recognition.stop();
+            } else {
+                if (!recognition) {
+                    alert("Speech recognition isn't supported in your browser.");
+                    return;
+                }
+                btn.classList.add('recording');
+                btn.innerHTML = '<i class="fas fa-stop"></i>';
+                btn.style.background = '#ef4444'; // Red for recording
+                try {
+                    recognition.start();
+                } catch(e) {
+                    console.error(e);
+                    toggleVoiceInput(true);
+                }
+            }
+        }
+
+    </script>
+</body>
+</html>

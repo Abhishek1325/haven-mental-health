@@ -1,0 +1,110 @@
+[
+  {
+    "role": "user",
+    "content": "aak kya kehte ho is bare m",
+    "timestamp": "2026-03-08T17:21:13.219942",
+    "agent": "kabir"
+  },
+  {
+    "role": "assistant",
+    "content": "[None said]: Dekh, pehle data dekhte hain\u2014kya pattern hai? Kya woh emotionally connected lagti hai, baat-cheet, support, care mein? Agar haan, toh issue physical nahi, stress\u202fya\u202fcomfort-level ka ho sakta hai; calmly discuss karo, assumptions se nahi.",
+    "timestamp": "2026-03-08T17:21:16.488841",
+    "agent": "kabir"
+  },
+  {
+    "role": "user",
+    "content": "achha so kya kru",
+    "timestamp": "2026-03-08T17:22:03.167800",
+    "agent": "kabir"
+  },
+  {
+    "role": "assistant",
+    "content": "[None said]: Step\u2011wise dekho \u2014  \n1. **Observe:** kya change sirf intimacy mein hai ya overall behavior mein?  \n2. **Communicate:** calmly poochho, \u201ckya kuch stress ya discomfort hai?\u201d bina blame ke.  \n3. **Adjust:** agar emotional gap hai, pehle connection rebuild karo; physical part naturally follow karega.",
+    "timestamp": "2026-03-08T17:22:06.202023",
+    "agent": "kabir"
+  },
+  {
+    "role": "user",
+    "content": "wbu",
+    "timestamp": "2026-03-08T17:25:31.278816",
+    "agent": "kabir"
+  },
+  {
+    "role": "assistant",
+    "content": "[Dr. Aditi said]: Main theek hoon, thanks \ud83d\ude0a Bas tumhara thought process clear karna mera kaam hai. Ab batao\u2014tumne usse baat karne ka plan banaya, ya abhi soch\u2011vichaar mein ho?",
+    "timestamp": "2026-03-08T17:25:34.016997",
+    "agent": "kabir"
+  },
+  {
+    "role": "user",
+    "content": "i mean app kya bolte ho is bare m",
+    "timestamp": "2026-03-08T17:25:56.404076",
+    "agent": "kabir"
+  },
+  {
+    "role": "assistant",
+    "content": "[Kabir said]: Let\u2019s look at the data. You\u2019re seeing reduced intimacy, but you don\u2019t yet know *why*. Before concluding anything, gather information\u2014her stress levels, workload, emotional tone with you; once you know the pattern, you\u2019ll know whether it\u2019s a relationship issue or just situational.",
+    "timestamp": "2026-03-08T17:25:59.310006",
+    "agent": "kabir"
+  },
+  {
+    "role": "system",
+    "content": "chat_reset",
+    "timestamp": "2026-03-09T10:36:19.626844",
+    "agent": "kabir"
+  },
+  {
+    "role": "user",
+    "content": "aap btao",
+    "timestamp": "2026-03-09T10:37:40.277279",
+    "agent": "kabir"
+  },
+  {
+    "role": "assistant",
+    "content": "[Kabir said]: Separate the variables\u2014relationship and work. Right now they\u2019re overlapping, so your cognitive load is doubled. Create a boundary: dedicate fixed time to address the relationship issue, then park it mentally and return to work; systemizing emotional chaos usually restores focus.",
+    "timestamp": "2026-03-09T10:37:43.194364",
+    "agent": "kabir"
+  },
+  {
+    "role": "user",
+    "content": "aditi, sushma and vikram me se kiska opinion achha lga aapko",
+    "timestamp": "2026-03-09T10:38:17.941300",
+    "agent": "kabir"
+  },
+  {
+    "role": "assistant",
+    "content": "[Kabir said]: Depends on your objective. If you need emotional comfort\u2014Aditi\u2019s works; if you want reassurance\u2014Sushma\u2019s; if you want discipline and structure\u2014Vikram\u2019s. I\u2019d combine Vikram\u2019s structure with Aditi\u2019s calmness; that\u2019s the most balanced system.",
+    "timestamp": "2026-03-09T10:38:20.942136",
+    "agent": "kabir"
+  },
+  {
+    "role": "user",
+    "content": "is is\\t?",
+    "timestamp": "2026-03-09T10:43:34.075787",
+    "agent": "kabir"
+  },
+  {
+    "role": "assistant",
+    "content": "If you\u2019re asking *\u201cis it?\u201d* \u2014 yes, that\u2019s the logical sequence. Stabilize yourself first, then handle the relationship; data shows problem\u2011solving is sharper when emotion is regulated.",
+    "timestamp": "2026-03-09T10:43:37.478225",
+    "agent": "kabir"
+  },
+  {
+    "role": "system",
+    "content": "chat_reset",
+    "timestamp": "2026-03-09T10:45:44.813078",
+    "agent": "kabir"
+  },
+  {
+    "role": "user",
+    "content": "aapka kya kehna h is bare me",
+    "timestamp": "2026-03-09T10:45:53.301192",
+    "agent": "kabir"
+  },
+  {
+    "role": "assistant",
+    "content": "Let\u2019s look at it logically\u2014when your emotional baseline is unstable, every decision skews. So, priority one is restoring equilibrium (sleep, structure, clarity). Once you\u2019re steady, you can assess the relationship with data, not distress.",
+    "timestamp": "2026-03-09T10:45:55.604241",
+    "agent": "kabir"
+  }
+]

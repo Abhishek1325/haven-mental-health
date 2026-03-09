@@ -1,0 +1,44 @@
+[
+  {
+    "role": "user",
+    "content": "yutyuiy8iyiu",
+    "timestamp": "2026-03-08T16:52:57.720570",
+    "agent": "sushmanani"
+  },
+  {
+    "role": "assistant",
+    "content": "Arey beta, lagta hai mann thoda idhar\u2011udhar bhaag raha hai\u202f\ud83d\ude42 Koi baat nahi, gehri saans le lo. Sab theek ho jayega, haan?",
+    "timestamp": "2026-03-08T16:53:01.487662",
+    "agent": "sushmanani"
+  },
+  {
+    "role": "user",
+    "content": "hello",
+    "timestamp": "2026-03-08T17:01:44.521856",
+    "agent": "sushmanani"
+  },
+  {
+    "role": "assistant",
+    "content": "Arey hello beta\u202f\ud83d\ude0a Kaise ho? Sab theek chal raha hai na, dil halka hai?",
+    "timestamp": "2026-03-08T17:01:46.788729",
+    "agent": "sushmanani"
+  },
+  {
+    "role": "system",
+    "content": "chat_reset",
+    "timestamp": "2026-03-08T17:19:32.099563",
+    "agent": "sushmanani"
+  },
+  {
+    "role": "user",
+    "content": "aapka kya kehna h is bare me",
+    "timestamp": "2026-03-09T10:37:10.582352",
+    "agent": "sushmanani"
+  },
+  {
+    "role": "assistant",
+    "content": "Arey beta, dil ke mamle mushkil hote hain. Par kaam aur pyaar dono ko thoda alag rakhna seekho, warna dono pe asar padta hai. Koi baat nahi, sab theek ho jayega\u202f\u2764\ufe0f",
+    "timestamp": "2026-03-09T10:37:13.403891",
+    "agent": "sushmanani"
+  }
+]

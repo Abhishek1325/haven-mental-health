@@ -1,0 +1,32 @@
+[
+  {
+    "role": "user",
+    "content": "aap bhi bolo",
+    "timestamp": "2026-03-08T17:21:45.049303",
+    "agent": "vikrambhaiya"
+  },
+  {
+    "role": "assistant",
+    "content": "Dekh bhai, sabse pehle assumptions maar de side mein. Har kisi ka comfort level alag hota hai \u2014 emotional connection pe focus kar, physical cheez apne aap theek ho jaayegi. Mehnat communication mein laga, overthinking mein nahi.",
+    "timestamp": "2026-03-08T17:21:47.889763",
+    "agent": "vikrambhaiya"
+  },
+  {
+    "role": "system",
+    "content": "chat_reset",
+    "timestamp": "2026-03-09T10:36:14.777376",
+    "agent": "vikrambhaiya"
+  },
+  {
+    "role": "user",
+    "content": "api rai do",
+    "timestamp": "2026-03-09T10:37:26.753473",
+    "agent": "vikrambhaiya"
+  },
+  {
+    "role": "assistant",
+    "content": "Dekh bhai, relationship ka stress sabse zyada focus todta hai. Lekin kaam se bhaagna solution nahi \u2014 discipline hi mind ko stable karta hai. Thoda space le, workout kar, aur baad mein calmly usse baat kar; dono front pe balance banana seekh.",
+    "timestamp": "2026-03-09T10:37:29.884267",
+    "agent": "vikrambhaiya"
+  }
+]

@@ -1,0 +1,112 @@
+/* premium-theme.css: "Refined Mindfulness" Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+:root {
+    /* Brand Colors */
+    --bg-deep-forest: #12261E;
+    --bg-forest-light: #1A3329;
+    --bg-forest-lighter: #234234;
+    
+    --accent-gold: #D4AF37;
+    --accent-gold-hover: #E5C35C;
+    --accent-gold-dim: rgba(212, 175, 55, 0.15);
+    
+    --text-cream: #FDFBF7;
+    --text-muted-cream: rgba(253, 251, 247, 0.7);
+    
+    --border-soft: rgba(253, 251, 247, 0.08);
+    --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.2);
+    
+    /* Typography */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+/* Base Resets & Typography */
+body {
+    background-color: var(--bg-deep-forest);
+    font-family: var(--font-body);
+    color: var(--text-cream);
+    margin: 0;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    color: var(--text-cream);
+}
+
+a {
+    color: var(--accent-gold);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--accent-gold-hover);
+}
+
+/* Premium Buttons */
+.btn-premium {
+    background-color: var(--accent-gold);
+    color: var(--bg-deep-forest);
+    font-family: var(--font-body);
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
+}
+
+.btn-premium:hover {
+    background-color: var(--accent-gold-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(212, 175, 55, 0.25);
+    color: var(--bg-deep-forest);
+}
+
+.btn-outline-premium {
+    background: transparent;
+    color: var(--accent-gold);
+    border: 1px solid var(--accent-gold);
+    font-family: var(--font-body);
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 10px 24px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-premium:hover {
+    background: var(--accent-gold-dim);
+    color: var(--accent-gold-hover);
+}
+
+/* Cards, Modals & Glassmorphism */
+.premium-card {
+    background: rgba(26, 51, 41, 0.7); /* Deep forest with opacity */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(212, 175, 55, 0.15); /* Soft gold border */
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.glass-panel {
+    background: rgba(35, 66, 52, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(253, 251, 247, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    border-radius: 20px;
+}
+.text-gold {
+    color: var(--accent-gold) !important;
+}
+
+.bg-forest-light {
+    background-color: var(--bg-forest-light) !important;
+}

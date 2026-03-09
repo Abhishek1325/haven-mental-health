@@ -1,0 +1,214 @@
+{
+  "name": "MindMate Chat Integration",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chat-webhook",
+        "options": {}
+      },
+      "id": "1",
+      "name": "Webhook - Chat Input",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "mindmate-chat"
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:5000/webhook/chat",
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={ \"message\": $json.body.message, \"agent\": $json.body.agent || \"assistant\" }",
+        "options": {}
+      },
+      "id": "2",
+      "name": "Send to Chat API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "1",
+              "leftValue": "={{ $json.body.mode }}",
+              "rightValue": "collaborate",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "3",
+      "name": "Check Mode",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:5000/webhook/collaborate",
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={ \"message\": $json.body.message }",
+        "options": {}
+      },
+      "id": "4",
+      "name": "Multi-Agent Response",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [900, 200]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "5",
+      "name": "Return Chat Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [900, 400]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "6",
+      "name": "Return Multi-Agent Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1120, 200]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:5000/webhook/history/{{ $json.body.user_id || 'default' }}",
+        "method": "GET",
+        "options": {}
+      },
+      "id": "7",
+      "name": "Get Chat History",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [240, 500]
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "chat-history",
+        "options": {}
+      },
+      "id": "8",
+      "name": "Webhook - Get History",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [40, 500],
+      "webhookId": "mindmate-history"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "9",
+      "name": "Return History",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [460, 500]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "clear-chat",
+        "options": {}
+      },
+      "id": "10",
+      "name": "Webhook - Clear Chat",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [40, 700],
+      "webhookId": "mindmate-clear"
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:5002/chat/clear",
+        "method": "POST",
+        "options": {}
+      },
+      "id": "11",
+      "name": "Clear Chat History",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [260, 700]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"status\": \"cleared\", \"message\": \"Chat history has been cleared\" }",
+        "options": {}
+      },
+      "id": "12",
+      "name": "Return Clear Status",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [480, 700]
+    }
+  ],
+  "connections": {
+    "Webhook - Chat Input": {
+      "main": [[{"node": "Send to Chat API", "type": "main", "index": 0}]]
+    },
+    "Send to Chat API": {
+      "main": [[{"node": "Check Mode", "type": "main", "index": 0}]]
+    },
+    "Check Mode": {
+      "main": [
+        [{"node": "Multi-Agent Response", "type": "main", "index": 0}],
+        [{"node": "Return Chat Response", "type": "main", "index": 0}]
+      ]
+    },
+    "Multi-Agent Response": {
+      "main": [[{"node": "Return Multi-Agent Response", "type": "main", "index": 0}]]
+    },
+    "Webhook - Get History": {
+      "main": [[{"node": "Get Chat History", "type": "main", "index": 0}]]
+    },
+    "Get Chat History": {
+      "main": [[{"node": "Return History", "type": "main", "index": 0}]]
+    },
+    "Webhook - Clear Chat": {
+      "main": [[{"node": "Clear Chat History", "type": "main", "index": 0}]]
+    },
+    "Clear Chat History": {
+      "main": [[{"node": "Return Clear Status", "type": "main", "index": 0}]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1",
+  "meta": {
+    "version": 1,
+    "templateCredsSetupCompleted": true
+  },
+  "id": "mindmate-chat-workflow"
+}

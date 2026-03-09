@@ -1,0 +1,14 @@
+[
+  {
+    "role": "user",
+    "content": "i am sad",
+    "timestamp": "2025-08-07T01:18:51.657999"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm really sorry to hear that you're feeling sad. It's completely okay to feel this way, and I'm here to listen to you. Do you want to talk about what's been going on or what might be causing you to feel this way? Sometimes sharing your thoughts and feelings can help lighten the burden. Remember, you're not alone in this.",
+    "timestamp": "2025-08-07T01:18:54.160604",
+    "agent": "riley",
+    "agent_name": "Riley (The Empath)"
+  }
+]

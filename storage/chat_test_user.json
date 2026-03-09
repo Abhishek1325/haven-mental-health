@@ -1,0 +1,12 @@
+[
+  {
+    "role": "user",
+    "content": "Hello from n8n webhook test",
+    "timestamp": "2025-07-09T11:09:37.711488"
+  },
+  {
+    "role": "assistant",
+    "content": "Hello! How's the testing going with the n8n webhook? I hope everything is running smoothly for you.",
+    "timestamp": "2025-07-09T11:09:40.046078"
+  }
+]

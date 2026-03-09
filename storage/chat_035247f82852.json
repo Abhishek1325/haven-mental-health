@@ -1,0 +1,12 @@
+[
+  {
+    "role": "user",
+    "content": "Hello, I am feeling anxious about work",
+    "timestamp": "2025-07-09T11:03:32.542071"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sorry to hear that you're feeling anxious about work. It can be really tough to deal with those feelings. Do you want to talk about what's specifically causing your anxiety at work?",
+    "timestamp": "2025-07-09T11:03:35.185447"
+  }
+]

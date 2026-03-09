@@ -1,0 +1,14 @@
+[
+  {
+    "role": "user",
+    "content": "i am sad",
+    "timestamp": "2025-08-07T01:18:58.571856"
+  },
+  {
+    "role": "assistant",
+    "content": "Oh no, I'm sorry to hear that! Let's see if we can turn that frown upside down. Did you hear about the claustrophobic astronaut? He just needed a little space! \ud83d\ude80\ud83d\ude04 How about we chat a bit and find a few more reasons to smile? What\u2019s been going on?",
+    "timestamp": "2025-08-07T01:19:00.180890",
+    "agent": "jamie",
+    "agent_name": "Jamie (The Comedian)"
+  }
+]

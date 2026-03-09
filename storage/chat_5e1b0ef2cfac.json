@@ -1,0 +1,164 @@
+[
+  {
+    "role": "user",
+    "content": "Heyyy helo",
+    "timestamp": "2026-03-07T15:29:51.696116"
+  },
+  {
+    "role": "assistant",
+    "content": "Hey, good to hear from you. You sound like you're in a solid headspace today\u2014an 8/10 is a good zone for clear thinking. What\u2019s on your mind that you want to unpack?",
+    "timestamp": "2026-03-07T15:29:55.232670"
+  },
+  {
+    "role": "user",
+    "content": "(Transcribed speech...)",
+    "timestamp": "2026-03-07T15:30:04.945321"
+  },
+  {
+    "role": "assistant",
+    "content": "Got it\u2014you\u2019re speaking freely, which is good. Before I respond, can you clarify what part of that you\u2019d like me to focus on: the idea itself, the emotions behind it, or the next step you should take?",
+    "timestamp": "2026-03-07T15:30:08.082044"
+  },
+  {
+    "role": "user",
+    "content": "ok thank you",
+    "timestamp": "2026-03-07T15:32:06.622871"
+  },
+  {
+    "role": "assistant",
+    "content": "Anytime. Keep that steady 8/10 energy\u2014it\u2019s a great baseline for making clear decisions. What\u2019s the next thing you want to make sense of?",
+    "timestamp": "2026-03-07T15:32:09.106162"
+  },
+  {
+    "role": "user",
+    "content": "bye",
+    "timestamp": "2026-03-07T15:32:15.506668"
+  },
+  {
+    "role": "assistant",
+    "content": "Alright, take care. Keep your system running smooth\u2014pause, reset, and come back when there\u2019s data to review.",
+    "timestamp": "2026-03-07T15:32:17.502620"
+  },
+  {
+    "role": "user",
+    "content": "adfjhdaskj",
+    "timestamp": "2026-03-07T15:40:24.574532"
+  },
+  {
+    "role": "assistant",
+    "content": "Arey beta, koi baat nahi\u202f\ud83d\ude0a Kabhi kabhi bas mann aise hi ho jaata hai. Thoda sa paani pee lo, sab theek lagne lagega.",
+    "timestamp": "2026-03-07T15:40:26.768205"
+  },
+  {
+    "role": "user",
+    "content": "hellooo ksi ho",
+    "timestamp": "2026-03-07T15:40:33.474814"
+  },
+  {
+    "role": "assistant",
+    "content": "Arey beta, main bilkul theek hoon\u202f\ud83d\ude0a Tu bata, kaisi hai? Lagta hai thoda thaka sa mood hai aaj\u2026 chai pi le, dil halka ho jayega.",
+    "timestamp": "2026-03-07T15:40:36.067496"
+  },
+  {
+    "role": "user",
+    "content": "hello ji kaise ho Main To badhiya aap kaise ho",
+    "timestamp": "2026-03-07T15:40:58.018723"
+  },
+  {
+    "role": "assistant",
+    "content": "Arey wah beta, yeh toh badiya baat hai\u202f\ud83d\ude0a Main bhi bilkul theek hoon. Khush rehna sabse badi dawai hai, samjha?",
+    "timestamp": "2026-03-07T15:41:00.642900"
+  },
+  {
+    "role": "user",
+    "content": "xvzdgf",
+    "timestamp": "2026-03-08T16:02:01.074215"
+  },
+  {
+    "role": "assistant",
+    "content": "Lagta hai bas random keys dab gayi\u202f\ud83d\ude42 Koi baat nahi. Batao, kuch test kar rahe ho ya bas dimaag thoda unload karna tha?",
+    "timestamp": "2026-03-08T16:02:04.446904"
+  },
+  {
+    "role": "user",
+    "content": "hello bhaiya kaise ho yaar kya karne mein Kuchh samajh Nahin a Raha Kuchh advice do",
+    "timestamp": "2026-03-08T16:02:22.785351"
+  },
+  {
+    "role": "assistant",
+    "content": "Theek hai\u2014jab kuch samajh nahi aata, pehle system ko simplify karo.  \n1. Likho: kya cheezein *control* mein hain aur kya nahi.  \n2. Jo control mein hain, unmein se ek chhoti action pick karo\u2014bas wahi karo abhi.",
+    "timestamp": "2026-03-08T16:02:25.304831"
+  },
+  {
+    "role": "user",
+    "content": "yutyuiy8iyiu",
+    "timestamp": "2026-03-08T16:52:57.720570",
+    "agent": "sushmanani"
+  },
+  {
+    "role": "assistant",
+    "content": "Arey beta, lagta hai mann thoda idhar\u2011udhar bhaag raha hai\u202f\ud83d\ude42 Koi baat nahi, gehri saans le lo. Sab theek ho jayega, haan?",
+    "timestamp": "2026-03-08T16:53:01.487662",
+    "agent": "sushmanani"
+  },
+  {
+    "role": "user",
+    "content": "hkhhk",
+    "timestamp": "2026-03-08T16:53:10.078462",
+    "agent": "draditi"
+  },
+  {
+    "role": "assistant",
+    "content": "Haha lagta hai bas random typing chal rahi hai \ud83d\ude04 Sab theek hai na? Mood off hai ya bas timepass kar rahe ho?",
+    "timestamp": "2026-03-08T16:53:13.531159",
+    "agent": "draditi"
+  },
+  {
+    "role": "user",
+    "content": "hie",
+    "timestamp": "2026-03-08T17:01:24.772151",
+    "agent": "draditi"
+  },
+  {
+    "role": "assistant",
+    "content": "Arre hie! \ud83d\ude04 Kaise ho? Mood kaisa chal raha aaj\u2011kal?",
+    "timestamp": "2026-03-08T17:01:28.890717",
+    "agent": "draditi"
+  },
+  {
+    "role": "user",
+    "content": "hello",
+    "timestamp": "2026-03-08T17:01:44.521856",
+    "agent": "sushmanani"
+  },
+  {
+    "role": "assistant",
+    "content": "Arey hello beta\u202f\ud83d\ude0a Kaise ho? Sab theek chal raha hai na, dil halka hai?",
+    "timestamp": "2026-03-08T17:01:46.788729",
+    "agent": "sushmanani"
+  },
+  {
+    "role": "user",
+    "content": "bs bdia",
+    "timestamp": "2026-03-08T17:01:56.675546",
+    "agent": "draditi"
+  },
+  {
+    "role": "assistant",
+    "content": "Wah, badhiya sunke accha laga \ud83d\ude04 Aaj ka din kaisa jaa raha hai? Koi tension ya sab chill?",
+    "timestamp": "2026-03-08T17:01:59.159786",
+    "agent": "draditi"
+  },
+  {
+    "role": "user",
+    "content": "yooo",
+    "timestamp": "2026-03-08T17:02:07.553593",
+    "agent": "mrsharma"
+  },
+  {
+    "role": "assistant",
+    "content": "Arey wah beta, full josh mein ho lagta hai \ud83d\ude04 Bas dhyaan rahe, energy thodi rest aur paani ke saath balance kar lena, theek hai?",
+    "timestamp": "2026-03-08T17:02:10.496047",
+    "agent": "mrsharma"
+  }
+]
