@@ -9,15 +9,17 @@ import uuid
 # Load environment variables from .env file
 load_dotenv()
 
-# Ensure local storage directory exists for Vercel's Serverless Functions
-os.makedirs('storage', exist_ok=True)
+# Determine storage directory (Serverless environments like Vercel only allow writing to /tmp)
+STORAGE_DIR = '/tmp' if os.environ.get('VERCEL') else 'storage'
 
-# Configure logging
+# Ensure local storage directory exists
+os.makedirs(STORAGE_DIR, exist_ok=True)
+
+# Configure logging (StreamHandler only for serverless compatibility)
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('storage/app.log'),
         logging.StreamHandler()
     ]
 )
@@ -58,14 +60,14 @@ def get_chat_file(user_id, agent_id="draditi"):
     """Get the chat file path for a specific user and agent"""
     if not agent_id:
         agent_id = "draditi"
-    return f"storage/chat_{agent_id}_{user_id}.json"
+    return f"{STORAGE_DIR}/chat_{agent_id}_{user_id}.json"
 
 def save_chat_message(user_id, role, message, agent=None):
     """Save a chat message to user's conversation"""
     chat_file = get_chat_file(user_id, agent)
     
     # Ensure storage directory exists
-    os.makedirs("storage", exist_ok=True)
+    os.makedirs(STORAGE_DIR, exist_ok=True)
     
     chat_history: list[dict[str, str]] = []
     if os.path.exists(chat_file):
@@ -104,7 +106,7 @@ def get_chat_history(user_id, agent=None):
     chat_history = []
     
     # Backward compatibility: migrating from the old single file
-    old_chat_file = f"storage/chat_{user_id}.json"
+    old_chat_file = f"{STORAGE_DIR}/chat_{user_id}.json"
     if not os.path.exists(chat_file) and os.path.exists(old_chat_file):
         try:
             with open(old_chat_file, "r") as f:
@@ -118,7 +120,7 @@ def get_chat_history(user_id, agent=None):
             
             # Save it to the new agent-specific file
             if chat_history:
-                os.makedirs("storage", exist_ok=True)
+                os.makedirs(STORAGE_DIR, exist_ok=True)
                 with open(chat_file, "w") as f:
                     json.dump(chat_history, f, indent=2)
         except:
@@ -354,7 +356,7 @@ def clear_chat():
         })
         
         # Ensure directory exists and save
-        os.makedirs("storage", exist_ok=True)
+        os.makedirs(STORAGE_DIR, exist_ok=True)
         with open(chat_file, "w") as f:
             json.dump(chat_history, f, indent=2)
         
@@ -721,7 +723,7 @@ def agentic_friend_api():
     logger.info(f"Agentic Friend chat request from user {user_id} to agent {agent_id}")
     
     # Create separate chat file for agentic friend
-    chat_file = f"storage/agentic_friend_{agent_id}_{user_id}.json"
+    chat_file = f"{STORAGE_DIR}/agentic_friend_{agent_id}_{user_id}.json"
     
     # Load or create conversation history
     chat_history: list[dict[str, str]] = []
@@ -785,7 +787,7 @@ def agentic_friend_api():
             chat_history = chat_history[-100:]  # type: ignore
         
         # Save conversation history
-        os.makedirs("storage", exist_ok=True)
+        os.makedirs(STORAGE_DIR, exist_ok=True)
         with open(chat_file, 'w') as f:
             json.dump(chat_history, f, indent=2)
         
@@ -809,7 +811,7 @@ def agentic_friend_get_history():
             return jsonify({'error': 'Invalid agent selected'}), 400
         
         user_id = get_user_id()
-        chat_file = f"storage/agentic_friend_{agent_id}_{user_id}.json"
+        chat_file = f"{STORAGE_DIR}/agentic_friend_{agent_id}_{user_id}.json"
         
         chat_history = []
         if os.path.exists(chat_file):
@@ -840,7 +842,7 @@ def agentic_friend_clear_history():
             return jsonify({'error': 'Invalid agent selected'}), 400
         
         user_id = get_user_id()
-        chat_file = f"storage/agentic_friend_{agent_id}_{user_id}.json"
+        chat_file = f"{STORAGE_DIR}/agentic_friend_{agent_id}_{user_id}.json"
         
         if os.path.exists(chat_file):
             os.remove(chat_file)
